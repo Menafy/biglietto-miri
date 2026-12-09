@@ -1,265 +1,470 @@
+
 <!DOCTYPE html>
 <html lang="it">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Per Miri ♡</title>
+<title>For Miri ♡</title>
+
 <style>
-*{box-sizing:border-box}
-body{
- margin:0;padding:25px 12px;min-height:100vh;
- background:linear-gradient(140deg,#fff8f4,#fce6eb,#f8edf7);
- color:#915c65;font-family:'Trebuchet MS',sans-serif;
- text-align:center;overflow-x:hidden;
+* {
+  box-sizing: border-box;
 }
-h1{font:normal clamp(2.2rem,7vw,3.5rem) Georgia;color:#b96b78;margin:10px 0}
-.subtitle{font:1.15rem Georgia;color:#a87980}
-.hint{margin:30px 0 15px}
-.scene{
- width:min(600px,100%);height:460px;margin:auto;
- position:relative;display:flex;justify-content:center;align-items:end;
-}
-.envelope{
- position:absolute;z-index:5;bottom:55px;
- width:min(440px,92vw);height:260px;
- border:0;background:transparent;padding:0;cursor:pointer;
- filter:drop-shadow(0 12px 12px #a76b7330);
-}
-.back{
- position:absolute;inset:0;background:#f8c5ce;
- border:2px solid #efaebc;border-radius:12px;
-}
-.pocket{
- position:absolute;inset:0;
- background:linear-gradient(140deg,#ffe5e8,#f5bdc9);
- clip-path:polygon(0 0,50% 58%,100% 0,100% 100%,0 100%);
-}
-.flap{
- position:absolute;inset:0;background:#f9d1d7;
- clip-path:polygon(0 0,100% 0,50% 59%);
- transform-origin:top;transition:transform .8s;z-index:3;
-}
-.seal{
- position:absolute;z-index:4;top:43%;left:50%;
- transform:translate(-50%,-50%);font-size:43px;
-}
-.sprinkles{position:absolute;inset:0;z-index:4;pointer-events:none}
-.sprinkles span{position:absolute;font-size:21px}
-.sprinkles span:nth-child(1){top:25%;left:15%}
-.sprinkles span:nth-child(2){top:20%;right:15%}
-.sprinkles span:nth-child(3){bottom:15%;left:27%}
-.sprinkles span:nth-child(4){bottom:15%;right:25%}
 
-.card{
- position:absolute;z-index:2;bottom:60px;
- width:84%;height:365px;background:#fffaf1;
- border:2px solid #efc4bd;border-radius:17px;
- box-shadow:0 8px 20px #a76b7330;
- padding:17px;display:flex;flex-direction:column;
- align-items:center;justify-content:space-around;
- transition:transform 1s cubic-bezier(.2,.8,.2,1);
+body {
+  margin: 0;
+  min-height: 100dvh;
+  background: radial-gradient(
+    ellipse at center,
+    #fff9f0,
+    #fce4e5
+  );
+  color: #b76c76;
+  font-family: Georgia, serif;
+  text-align: center;
+  overflow-x: hidden;
 }
-.card h2{font:clamp(1.5rem,5vw,2.1rem) Georgia;color:#e17d91;margin:5px}
-.animal-row{display:flex;justify-content:center;align-items:end;gap:7px;width:100%}
-.animal{width:30%;max-width:125px}
-.cake{width:115px;max-width:30%}
-.confetti{color:#eaa0ad;letter-spacing:9px;font-size:22px}
-.card small{color:#b77b83;font-size:14px}
 
-.opened .flap{transform:rotateX(180deg);z-index:1}
-.opened .seal{opacity:0}
-.opened .card{transform:translateY(-165px);z-index:7}
-.opened .envelope{z-index:3}
+main {
+  width: min(760px, 100%);
+  margin: auto;
+  padding: 25px 14px;
+}
 
-.action{
- background:#e995a4;color:white;border:0;border-radius:30px;
- padding:14px 28px;font-size:16px;font-weight:bold;
- cursor:pointer;box-shadow:0 5px 12px #c87b8738;
- margin:5px auto 20px;
+h1 {
+  font-size: clamp(30px, 7vw, 48px);
+  font-weight: normal;
+  color: #d77987;
+  margin: 12px 0;
 }
-.action:disabled{opacity:.4;cursor:not-allowed}
-.inside{
- display:none;max-width:650px;margin:15px auto;
- background:#fffaf2;border:2px solid #f1c7c7;
- border-radius:20px;padding:20px;
- box-shadow:0 10px 25px #a76b7320;
+
+p {
+  font-size: 17px;
+  line-height: 1.6;
 }
-.inside.show{display:block;animation:appear .8s both}
-@keyframes appear{
- from{opacity:0;transform:translateY(25px)}
- to{opacity:1;transform:translateY(0)}
+
+.scene {
+  display: none;
 }
-.book{
- display:grid;grid-template-columns:1fr 1fr;
- background:#fffdf6;border:2px solid #f2d3c8;
- border-radius:12px;overflow:hidden;
- box-shadow:0 5px 15px #b78a8330;
+
+.scene.active {
+  display: block;
+  animation: appear 0.9s ease both;
 }
-.page{padding:22px 10px;min-height:310px;position:relative}
-.page:first-child{border-right:2px dashed #edc7c3}
-.page h2{font:clamp(1.8rem,5vw,2.5rem) Georgia;color:#e47f91}
-.page p{font:1.15rem Georgia;color:#a36a83}
-.page-right{display:flex;flex-direction:column;justify-content:center}
-.page-right .soon{font:clamp(1.4rem,4vw,2rem) Georgia;color:#a75d6a}
-.train-track{height:100px;position:relative;overflow:hidden}
-.train{
- position:absolute;left:-180px;bottom:0;
- white-space:nowrap;font-size:43px;
- animation:travel 9s linear infinite;
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
-@keyframes travel{to{left:calc(100% + 180px)}}
-.chick{font-size:46px;animation:bob 1s infinite alternate}
-@keyframes bob{to{transform:translateY(-7px)}}
-.footer{font:1.1rem Georgia;color:#bd7b87;margin:20px}
-@media(max-width:450px){
- .scene{height:410px}
- .envelope{height:225px;bottom:45px}
- .card{height:315px;bottom:50px}
- .opened .card{transform:translateY(-135px)}
- .page{min-height:270px;padding:15px 6px}
+
+.art {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 18px;
+}
+
+.picture-button {
+  border: none;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+  width: 100%;
+  display: block;
+  transition: transform 0.4s;
+}
+
+.picture-button:hover {
+  transform: scale(1.025);
+}
+
+.picture-button:focus-visible {
+  outline: 3px solid #eaa0ad;
+  border-radius: 18px;
+}
+
+.action {
+  background: linear-gradient(
+    135deg, #f5b5c0, #e78d9e
+  );
+  border: 1px solid #e79aa8;
+  color: white;
+  padding: 13px 28px;
+  font-size: 17px;
+  font-family: inherit;
+  border-radius: 40px;
+  cursor: pointer;
+  box-shadow: 0 5px 15px #ce8c9230;
+  margin: 18px 0;
+}
+
+.envelope {
+  position: relative;
+  max-width: 650px;
+  margin: 35px auto 10px;
+  animation: floating 3s ease-in-out infinite;
+}
+
+@keyframes floating {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+.envelope.leaving {
+  animation: envelopeAway 0.65s both;
+}
+
+@keyframes envelopeAway {
+  to {
+    opacity: 0;
+    transform: translateY(40px) scale(0.9);
+  }
+}
+
+.card {
+  max-width: 560px;
+  margin: 25px auto;
+  border-radius: 20px;
+  box-shadow: 0 14px 35px #bd788338;
+  animation: slideOut 1.2s ease both;
+}
+
+@keyframes slideOut {
+  from {
+    opacity: 0;
+    transform: translateY(140px) scale(0.85);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.book {
+  margin: 30px auto;
+  perspective: 1500px;
+  filter: drop-shadow(0 10px 15px #bd788330);
+}
+
+.book-pages {
+  display: flex;
+  justify-content: center;
+  align-items: stretch;
+}
+
+.page {
+  width: 50%;
+  overflow: hidden;
+}
+
+.left-page {
+  border-radius: 15px 0 0 15px;
+}
+
+.right-page {
+  border-radius: 0 15px 15px 0;
+  transform-origin: left center;
+  animation: openBook 1.3s ease both;
+}
+
+@keyframes openBook {
+  from {
+    transform: rotateY(-100deg);
+    opacity: 0;
+  }
+  to {
+    transform: rotateY(0);
+    opacity: 1;
+  }
+}
+
+.sparkle {
+  position: fixed;
+  pointer-events: none;
+  z-index: 20;
+  animation: fall 3s linear forwards;
+}
+
+@keyframes fall {
+  from {
+    transform: translateY(-30px) rotate(0);
+    opacity: 1;
+  }
+  to {
+    transform: translateY(100vh) rotate(280deg);
+    opacity: 0;
+  }
+}
+
+.footer {
+  margin-top: 20px;
+  color: #c58390;
+  font-style: italic;
+}
+
+.error {
+  display: none;
+  background: white;
+  border-radius: 15px;
+  padding: 20px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+  }
 }
 </style>
 </head>
+
 <body>
 
-<h1>Per Miriana (Miri) ♡</h1>
-<p class="subtitle">Un piccolo pensiero fatto con tanto amore...</p>
+<main>
 
-<p class="hint" id="hint">Tocca la busta per aprire la sorpresa 💌</p>
+<!-- PRIMA SCHERMATA -->
 
-<div class="scene" id="scene">
+<section class="scene active" id="scene1">
 
-<!-- COPERTINA ILLUSTRATA -->
-<div class="card">
-<h2>Buon Compleanno, Miri!</h2>
+<h1>Per Miri ♡</h1>
 
-<div class="animal-row">
+<p>Un piccolo pensiero fatto con tanto amore...</p>
 
-<!-- ORSETTO -->
-<svg class="animal" viewBox="0 0 120 135">
-<path d="M17 37 Q4 5 35 17 Q48 20 48 35" fill="#b98262" stroke="#91634e" stroke-width="3"/>
-<path d="M72 35 Q77 8 103 20 Q118 38 94 46" fill="#b98262" stroke="#91634e" stroke-width="3"/>
-<circle cx="60" cy="72" r="48" fill="#c99570"/>
-<circle cx="60" cy="84" r="29" fill="#f3d9b8"/>
-<circle cx="43" cy="67" r="4" fill="#573e37"/>
-<circle cx="77" cy="67" r="4" fill="#573e37"/>
-<ellipse cx="60" cy="80" rx="8" ry="6" fill="#65433b"/>
-<path d="M60 86 Q52 97 44 87 M60 86 Q68 97 76 87" fill="none" stroke="#65433b" stroke-width="3" stroke-linecap="round"/>
-<circle cx="34" cy="83" r="7" fill="#e99c9b" opacity=".7"/>
-<circle cx="86" cy="83" r="7" fill="#e99c9b" opacity=".7"/>
-<path d="M42 25 L60 1 L78 27 Z" fill="#e9a1ae" stroke="#d58c9b" stroke-width="2"/>
-<circle cx="60" cy="11" r="5" fill="#ffe59b"/>
+<div class="envelope" id="envelope">
+
+<button class="picture-button"
+onclick="openEnvelope()"
+aria-label="Apri la busta">
+
+<svg class="art"
+viewBox="40 185 944 345">
+
+<image href="miri.png"
+width="1024" height="1536"/>
+
 </svg>
 
-<!-- PULCINO -->
-<svg class="animal" viewBox="0 0 120 135">
-<path d="M27 72 Q5 58 16 91 Q23 102 37 91" fill="#f7cf64"/>
-<path d="M93 72 Q115 58 104 91 Q97 102 83 91" fill="#f7cf64"/>
-<ellipse cx="60" cy="77" rx="42" ry="47" fill="#ffdf77"/>
-<circle cx="45" cy="70" r="4" fill="#634a38"/>
-<circle cx="75" cy="70" r="4" fill="#634a38"/>
-<path d="M51 83 L60 90 L69 83 Z" fill="#ed9a65"/>
-<circle cx="34" cy="83" r="6" fill="#f4a1a0" opacity=".7"/>
-<circle cx="86" cy="83" r="6" fill="#f4a1a0" opacity=".7"/>
-<path d="M40 31 L57 4 L76 32 Z" fill="#b9a3d8" stroke="#9984bb" stroke-width="2"/>
-<circle cx="58" cy="11" r="5" fill="#ffe59b"/>
-<path d="M48 119 L45 129 M73 119 L76 129" stroke="#e9a05f" stroke-width="5" stroke-linecap="round"/>
-</svg>
-
-<!-- CONIGLIETTO -->
-<svg class="animal" viewBox="0 0 120 135">
-<ellipse cx="42" cy="34" rx="16" ry="36" fill="#f8dce0" stroke="#d9aab4" stroke-width="2" transform="rotate(-12 42 34)"/>
-<ellipse cx="79" cy="34" rx="16" ry="36" fill="#f8dce0" stroke="#d9aab4" stroke-width="2" transform="rotate(12 79 34)"/>
-<ellipse cx="60" cy="83" rx="45" ry="43" fill="#fff0eb" stroke="#e5c4c0" stroke-width="2"/>
-<circle cx="44" cy="76" r="4" fill="#57424a"/>
-<circle cx="76" cy="76" r="4" fill="#57424a"/>
-<ellipse cx="60" cy="88" rx="7" ry="5" fill="#e990a2"/>
-<path d="M60 93 Q51 103 44 94 M60 93 Q69 103 76 94" fill="none" stroke="#805b63" stroke-width="2"/>
-<circle cx="31" cy="90" r="6" fill="#efa8b2" opacity=".7"/>
-<circle cx="89" cy="90" r="6" fill="#efa8b2" opacity=".7"/>
-<path d="M44 24 L60 3 L77 26 Z" fill="#e9a5c1"/>
-<circle cx="60" cy="12" r="5" fill="#ffe59b"/>
-</svg>
-
-</div>
-
-<!-- TORTA -->
-<svg class="cake" viewBox="0 0 120 100">
-<path d="M12 43 Q60 26 108 43 L101 82 Q60 95 19 82 Z" fill="#f6b6c4" stroke="#df91a5" stroke-width="2"/>
-<path d="M12 43 Q60 59 108 43 L108 53 Q60 69 12 53 Z" fill="#fff0e6"/>
-<path d="M20 63 Q60 77 100 63" fill="none" stroke="#fff5e9" stroke-width="6"/>
-<path d="M38 40 V17 M60 40 V12 M82 40 V17" stroke="#9e7da7" stroke-width="4" stroke-linecap="round"/>
-<path d="M34 16 Q38 3 42 16 Q38 24 34 16 M56 11 Q60 -1 64 11 Q60 20 56 11 M78 16 Q82 3 86 16 Q82 24 78 16" fill="#ffd46c"/>
-<circle cx="34" cy="43" r="3" fill="#e78b9e"/>
-<circle cx="60" cy="48" r="3" fill="#e78b9e"/>
-<circle cx="85" cy="43" r="3" fill="#e78b9e"/>
-</svg>
-
-<div class="confetti">✦ ✧ ✦ ♡ ✧ ✦</div>
-<small>Tre amici, una torta e tantissimi auguri!</small>
-</div>
-
-<!-- BUSTA CLICCABILE -->
-<button class="envelope" id="envelope" aria-label="Apri la busta">
-<div class="back"></div>
-<div class="pocket"></div>
-<div class="sprinkles">
-<span>♡</span><span>✦</span><span>✧</span><span>♡</span>
-</div>
-<div class="flap"></div>
-<div class="seal">💗</div>
 </button>
+
 </div>
 
-<button class="action" id="openCard" disabled>
+<button class="action"
+onclick="openEnvelope()">
+Apri la tua sorpresa ♡
+</button>
+
+<p class="footer">Just for you, Miri!</p>
+
+</section>
+
+
+<!-- SECONDA SCHERMATA -->
+
+<section class="scene" id="scene2">
+
+<h1>Happy Birthday, Miri!</h1>
+
+<div class="card">
+
+<button class="picture-button"
+onclick="openCard()"
+aria-label="Apri il biglietto">
+
+<svg class="art"
+viewBox="140 612 745 456">
+
+<image href="miri.png"
+width="1024" height="1536"/>
+
+</svg>
+
+</button>
+
+</div>
+
+<p>Una piccola sorpresa dalle tue besties...</p>
+
+<button class="action"
+onclick="openCard()">
 Apri il biglietto ✨
 </button>
 
-<!-- INTERNO -->
-<section class="inside" id="inside">
-<div class="book">
-<div class="page">
-<div style="font-size:25px">🎀 ✦ 🎉</div>
-<h2>Buon Compleanno Miri!</h2>
-<p>Dalle tue<br><strong>forever besties</strong> ✨</p>
-<div style="font-size:35px">💗 🎁 💗</div>
-</div>
-
-<div class="page page-right">
-<div style="font-size:25px">♡ ✧ ♡</div>
-<p class="soon">hope to<br>see you soon...</p>
-<div class="train-track">
-<div class="train">🚂 💗 🚃 💜 🚃 💛</div>
-</div>
-<div class="chick">🐥</div>
-</div>
-</div>
-
-<p class="footer">Con tanto amore per te, Miri! ✨</p>
 </section>
 
+
+<!-- TERZA SCHERMATA -->
+
+<section class="scene" id="scene3">
+
+<h1>For our little Miri ♡</h1>
+
+<div class="book">
+
+<div class="book-pages">
+
+<div class="page left-page">
+
+<svg class="art"
+viewBox="75 1094 425 380">
+
+<image href="miri.png"
+width="1024" height="1536"/>
+
+</svg>
+
+</div>
+
+<div class="page right-page">
+
+<svg class="art"
+viewBox="500 1094 450 380">
+
+<image href="miri.png"
+width="1024" height="1536"/>
+
+</svg>
+
+</div>
+
+</div>
+
+</div>
+
+<p class="footer">
+Con tanto amore per te, Miri! ✨
+</p>
+
+<button class="action"
+onclick="restart()">
+Riapri la sorpresa ♡
+</button>
+
+</section>
+
+<div class="error" id="error">
+L'illustrazione non è stata trovata.
+Controlla che il file si chiami miri.png.
+</div>
+
+</main>
+
 <script>
-const scene=document.getElementById('scene');
-const envelope=document.getElementById('envelope');
-const openCard=document.getElementById('openCard');
-const inside=document.getElementById('inside');
-const hint=document.getElementById('hint');
 
-envelope.addEventListener('click',function(){
- if(scene.classList.contains('opened'))return;
- scene.classList.add('opened');
- hint.textContent='Il tuo biglietto sta uscendo! 💗';
- openCard.disabled=false;
-});
+let current = 1;
+let busy = false;
 
-openCard.addEventListener('click',function(){
- if(openCard.disabled)return;
- inside.classList.add('show');
- openCard.disabled=true;
- openCard.textContent='Biglietto aperto! 💖';
- hint.textContent='Tanti auguri, Miri! 🎂';
- inside.scrollIntoView({behavior:'smooth',block:'center'});
-});
+function showScene(number) {
+
+  document.querySelectorAll('.scene')
+  .forEach(scene => {
+    scene.classList.remove('active');
+  });
+
+  document.getElementById('scene' + number)
+  .classList.add('active');
+
+  current = number;
+
+  window.scrollTo({
+    top: 0,
+    behavior: 'smooth'
+  });
+}
+
+function openEnvelope() {
+
+  if (current !== 1 || busy) return;
+
+  busy = true;
+
+  document.getElementById('envelope')
+  .classList.add('leaving');
+
+  setTimeout(() => {
+    showScene(2);
+    confetti();
+    busy = false;
+  }, 650);
+
+}
+
+function openCard() {
+
+  if (current !== 2 || busy) return;
+
+  showScene(3);
+  confetti();
+
+}
+
+function restart() {
+
+  document.getElementById('envelope')
+  .classList.remove('leaving');
+
+  showScene(1);
+
+}
+
+function confetti() {
+
+  const colors = [
+    '#efa4b3',
+    '#e6c6ef',
+    '#ffe4a0',
+    '#b9dbca',
+    '#bdd9ed'
+  ];
+
+  const shapes = ['♡', '✦', '✧', '●'];
+
+  for (let i = 0; i < 45; i++) {
+
+    const piece = document.createElement('span');
+
+    piece.className = 'sparkle';
+
+    piece.textContent =
+    shapes[Math.floor(Math.random() * shapes.length)];
+
+    piece.style.color =
+    colors[Math.floor(Math.random() * colors.length)];
+
+    piece.style.left = Math.random() * 100 + 'vw';
+    piece.style.top = '-25px';
+
+    piece.style.fontSize =
+    10 + Math.random() * 20 + 'px';
+
+    piece.style.animationDelay =
+    Math.random() * 1.2 + 's';
+
+    document.body.appendChild(piece);
+
+    setTimeout(() => piece.remove(), 4500);
+
+  }
+
+}
+
+const testImage = new Image();
+
+testImage.onerror = function() {
+  document.getElementById('error')
+  .style.display = 'block';
+};
+
+testImage.src = 'miri.png';
+
 </script>
 
 </body>
