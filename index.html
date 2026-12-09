@@ -1,128 +1,242 @@
-
-<!doctype html>
+<!DOCTYPE html>
 <html lang="it">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Per Miri 💗</title>
+<title>Per Miri ♡</title>
 <style>
 *{box-sizing:border-box}
 body{
-margin:0;min-height:100vh;padding:25px 15px;
-display:flex;justify-content:center;align-items:center;
-background:linear-gradient(145deg,#fff8f4,#fce7eb,#f7eefb);
-font-family:"Trebuchet MS",sans-serif;color:#87535d;
-text-align:center;overflow-x:hidden
+ margin:0;padding:25px 12px;min-height:100vh;
+ background:linear-gradient(140deg,#fff8f4,#fce6eb,#f8edf7);
+ color:#915c65;font-family:'Trebuchet MS',sans-serif;
+ text-align:center;overflow-x:hidden;
 }
-.wrap{width:min(650px,100%)}
-h1{font:normal clamp(2rem,6vw,3rem) Georgia;color:#a75d6a;margin:5px}
-.subtitle{color:#a97880;margin-bottom:25px}
-.scene{height:470px;position:relative;display:grid;place-items:center}
+h1{font:normal clamp(2.2rem,7vw,3.5rem) Georgia;color:#b96b78;margin:10px 0}
+.subtitle{font:1.15rem Georgia;color:#a87980}
+.hint{margin:30px 0 15px}
+.scene{
+ width:min(600px,100%);height:460px;margin:auto;
+ position:relative;display:flex;justify-content:center;align-items:end;
+}
 .envelope{
-position:relative;width:min(420px,90vw);height:260px;
-border:0;background:transparent;cursor:pointer;
-filter:drop-shadow(0 12px 15px #b9788440)
+ position:absolute;z-index:5;bottom:55px;
+ width:min(440px,92vw);height:260px;
+ border:0;background:transparent;padding:0;cursor:pointer;
+ filter:drop-shadow(0 12px 12px #a76b7330);
 }
-.env-back{position:absolute;inset:0;background:#f8cbd3;border:2px solid #efaebc;border-radius:16px}
-.env-pocket{position:absolute;inset:0;background:#ffe4e7;clip-path:polygon(0 0,50% 58%,100% 0,100% 100%,0 100%);border-radius:16px}
-.env-flap{position:absolute;inset:0;background:#f6bdc9;clip-path:polygon(0 0,100% 0,50% 58%);transform-origin:top;transition:transform .85s;z-index:5}
-.seal{position:absolute;z-index:6;left:50%;top:47%;transform:translate(-50%,-50%);font-size:42px}
+.back{
+ position:absolute;inset:0;background:#f8c5ce;
+ border:2px solid #efaebc;border-radius:12px;
+}
+.pocket{
+ position:absolute;inset:0;
+ background:linear-gradient(140deg,#ffe5e8,#f5bdc9);
+ clip-path:polygon(0 0,50% 58%,100% 0,100% 100%,0 100%);
+}
+.flap{
+ position:absolute;inset:0;background:#f9d1d7;
+ clip-path:polygon(0 0,100% 0,50% 59%);
+ transform-origin:top;transition:transform .8s;z-index:3;
+}
+.seal{
+ position:absolute;z-index:4;top:43%;left:50%;
+ transform:translate(-50%,-50%);font-size:43px;
+}
+.sprinkles{position:absolute;inset:0;z-index:4;pointer-events:none}
+.sprinkles span{position:absolute;font-size:21px}
+.sprinkles span:nth-child(1){top:25%;left:15%}
+.sprinkles span:nth-child(2){top:20%;right:15%}
+.sprinkles span:nth-child(3){bottom:15%;left:27%}
+.sprinkles span:nth-child(4){bottom:15%;right:25%}
+
 .card{
-position:absolute;z-index:2;width:84%;height:350px;bottom:10px;
-background:#fffaf2;border:2px solid #f4c7c7;border-radius:17px;
-padding:20px 12px;display:flex;flex-direction:column;
-align-items:center;justify-content:space-between;
-transition:transform 1s cubic-bezier(.2,.8,.2,1);
-box-shadow:0 8px 20px #a76b7330
+ position:absolute;z-index:2;bottom:60px;
+ width:84%;height:365px;background:#fffaf1;
+ border:2px solid #efc4bd;border-radius:17px;
+ box-shadow:0 8px 20px #a76b7330;
+ padding:17px;display:flex;flex-direction:column;
+ align-items:center;justify-content:space-around;
+ transition:transform 1s cubic-bezier(.2,.8,.2,1);
 }
-.card-title{font:clamp(1.3rem,4vw,2rem) Georgia;color:#e47f91;margin:0}
-.characters{display:flex;align-items:end;justify-content:center;gap:12px;font-size:clamp(3.2rem,10vw,5rem)}
-.character{position:relative;filter:drop-shadow(0 4px 2px #c98b8b33)}
-.hat{position:absolute;top:-.3em;left:30%;font-size:.4em}
-.cake{font-size:2.7rem}
-.confetti{letter-spacing:7px;color:#e8a4b1;font-size:23px}
-.opened .env-flap{transform:rotateX(180deg);z-index:1}
+.card h2{font:clamp(1.5rem,5vw,2.1rem) Georgia;color:#e17d91;margin:5px}
+.animal-row{display:flex;justify-content:center;align-items:end;gap:7px;width:100%}
+.animal{width:30%;max-width:125px}
+.cake{width:115px;max-width:30%}
+.confetti{color:#eaa0ad;letter-spacing:9px;font-size:22px}
+.card small{color:#b77b83;font-size:14px}
+
+.opened .flap{transform:rotateX(180deg);z-index:1}
 .opened .seal{opacity:0}
-.opened .card{transform:translateY(-145px);z-index:7}
-.hint{color:#a97880}
-button.action{
-border:0;border-radius:30px;background:#e98f9f;color:white;
-padding:13px 25px;font-size:1rem;font-weight:bold;cursor:pointer;
-box-shadow:0 5px 12px #c87b8738
+.opened .card{transform:translateY(-165px);z-index:7}
+.opened .envelope{z-index:3}
+
+.action{
+ background:#e995a4;color:white;border:0;border-radius:30px;
+ padding:14px 28px;font-size:16px;font-weight:bold;
+ cursor:pointer;box-shadow:0 5px 12px #c87b8738;
+ margin:5px auto 20px;
 }
-button:disabled{opacity:.4;cursor:not-allowed}
+.action:disabled{opacity:.4;cursor:not-allowed}
 .inside{
-display:none;margin:15px auto;background:#fffaf2;
-border:2px solid #f4c7c7;border-radius:24px;
-padding:30px 18px;position:relative;overflow:hidden;
-box-shadow:0 12px 30px #a76b7320
+ display:none;max-width:650px;margin:15px auto;
+ background:#fffaf2;border:2px solid #f1c7c7;
+ border-radius:20px;padding:20px;
+ box-shadow:0 10px 25px #a76b7320;
 }
-.inside.show{display:block;animation:pop .8s both}
-@keyframes pop{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
-.garland{font-size:25px;letter-spacing:7px}
-.message{font:clamp(2rem,7vw,3.4rem) Georgia;color:#e77f91;line-height:1.15}
-.from{font-size:1.25rem;color:#956a9c}
-.surprise{background:#fff0f1;border-radius:20px;padding:20px 10px;margin-top:20px}
-.soon{font:clamp(1.5rem,5vw,2.1rem) Georgia;color:#a75d6a}
-.trainline{height:85px;position:relative;overflow:hidden}
-.train{position:absolute;left:-180px;bottom:0;font-size:50px;white-space:nowrap;animation:ride 8s linear infinite}
-@keyframes ride{to{left:calc(100% + 180px)}}
-.chick{font-size:48px;display:inline-block;animation:bob 1s ease-in-out infinite alternate}
-@keyframes bob{to{transform:translateY(-7px) rotate(5deg)}}
-.footer{color:#bd7b87}
-@media(max-width:480px){
-.scene{height:420px}
-.envelope{height:230px}
-.card{height:310px}
-.opened .card{transform:translateY(-125px)}
+.inside.show{display:block;animation:appear .8s both}
+@keyframes appear{
+ from{opacity:0;transform:translateY(25px)}
+ to{opacity:1;transform:translateY(0)}
+}
+.book{
+ display:grid;grid-template-columns:1fr 1fr;
+ background:#fffdf6;border:2px solid #f2d3c8;
+ border-radius:12px;overflow:hidden;
+ box-shadow:0 5px 15px #b78a8330;
+}
+.page{padding:22px 10px;min-height:310px;position:relative}
+.page:first-child{border-right:2px dashed #edc7c3}
+.page h2{font:clamp(1.8rem,5vw,2.5rem) Georgia;color:#e47f91}
+.page p{font:1.15rem Georgia;color:#a36a83}
+.page-right{display:flex;flex-direction:column;justify-content:center}
+.page-right .soon{font:clamp(1.4rem,4vw,2rem) Georgia;color:#a75d6a}
+.train-track{height:100px;position:relative;overflow:hidden}
+.train{
+ position:absolute;left:-180px;bottom:0;
+ white-space:nowrap;font-size:43px;
+ animation:travel 9s linear infinite;
+}
+@keyframes travel{to{left:calc(100% + 180px)}}
+.chick{font-size:46px;animation:bob 1s infinite alternate}
+@keyframes bob{to{transform:translateY(-7px)}}
+.footer{font:1.1rem Georgia;color:#bd7b87;margin:20px}
+@media(max-width:450px){
+ .scene{height:410px}
+ .envelope{height:225px;bottom:45px}
+ .card{height:315px;bottom:50px}
+ .opened .card{transform:translateY(-135px)}
+ .page{min-height:270px;padding:15px 6px}
 }
 </style>
 </head>
 <body>
-<main class="wrap">
+
 <h1>Per Miriana (Miri) ♡</h1>
 <p class="subtitle">Un piccolo pensiero fatto con tanto amore...</p>
+
 <p class="hint" id="hint">Tocca la busta per aprire la sorpresa 💌</p>
 
-<section class="scene" id="scene">
+<div class="scene" id="scene">
+
+<!-- COPERTINA ILLUSTRATA -->
 <div class="card">
-<p class="card-title">Buon Compleanno, Miri!</p>
-<div class="characters">
-<span class="character">🐻<span class="hat">🥳</span></span>
-<span class="character">🐥<span class="hat">🎉</span></span>
-<span class="character">🐰<span class="hat">🎊</span></span>
+<h2>Buon Compleanno, Miri!</h2>
+
+<div class="animal-row">
+
+<!-- ORSETTO -->
+<svg class="animal" viewBox="0 0 120 135">
+<path d="M17 37 Q4 5 35 17 Q48 20 48 35" fill="#b98262" stroke="#91634e" stroke-width="3"/>
+<path d="M72 35 Q77 8 103 20 Q118 38 94 46" fill="#b98262" stroke="#91634e" stroke-width="3"/>
+<circle cx="60" cy="72" r="48" fill="#c99570"/>
+<circle cx="60" cy="84" r="29" fill="#f3d9b8"/>
+<circle cx="43" cy="67" r="4" fill="#573e37"/>
+<circle cx="77" cy="67" r="4" fill="#573e37"/>
+<ellipse cx="60" cy="80" rx="8" ry="6" fill="#65433b"/>
+<path d="M60 86 Q52 97 44 87 M60 86 Q68 97 76 87" fill="none" stroke="#65433b" stroke-width="3" stroke-linecap="round"/>
+<circle cx="34" cy="83" r="7" fill="#e99c9b" opacity=".7"/>
+<circle cx="86" cy="83" r="7" fill="#e99c9b" opacity=".7"/>
+<path d="M42 25 L60 1 L78 27 Z" fill="#e9a1ae" stroke="#d58c9b" stroke-width="2"/>
+<circle cx="60" cy="11" r="5" fill="#ffe59b"/>
+</svg>
+
+<!-- PULCINO -->
+<svg class="animal" viewBox="0 0 120 135">
+<path d="M27 72 Q5 58 16 91 Q23 102 37 91" fill="#f7cf64"/>
+<path d="M93 72 Q115 58 104 91 Q97 102 83 91" fill="#f7cf64"/>
+<ellipse cx="60" cy="77" rx="42" ry="47" fill="#ffdf77"/>
+<circle cx="45" cy="70" r="4" fill="#634a38"/>
+<circle cx="75" cy="70" r="4" fill="#634a38"/>
+<path d="M51 83 L60 90 L69 83 Z" fill="#ed9a65"/>
+<circle cx="34" cy="83" r="6" fill="#f4a1a0" opacity=".7"/>
+<circle cx="86" cy="83" r="6" fill="#f4a1a0" opacity=".7"/>
+<path d="M40 31 L57 4 L76 32 Z" fill="#b9a3d8" stroke="#9984bb" stroke-width="2"/>
+<circle cx="58" cy="11" r="5" fill="#ffe59b"/>
+<path d="M48 119 L45 129 M73 119 L76 129" stroke="#e9a05f" stroke-width="5" stroke-linecap="round"/>
+</svg>
+
+<!-- CONIGLIETTO -->
+<svg class="animal" viewBox="0 0 120 135">
+<ellipse cx="42" cy="34" rx="16" ry="36" fill="#f8dce0" stroke="#d9aab4" stroke-width="2" transform="rotate(-12 42 34)"/>
+<ellipse cx="79" cy="34" rx="16" ry="36" fill="#f8dce0" stroke="#d9aab4" stroke-width="2" transform="rotate(12 79 34)"/>
+<ellipse cx="60" cy="83" rx="45" ry="43" fill="#fff0eb" stroke="#e5c4c0" stroke-width="2"/>
+<circle cx="44" cy="76" r="4" fill="#57424a"/>
+<circle cx="76" cy="76" r="4" fill="#57424a"/>
+<ellipse cx="60" cy="88" rx="7" ry="5" fill="#e990a2"/>
+<path d="M60 93 Q51 103 44 94 M60 93 Q69 103 76 94" fill="none" stroke="#805b63" stroke-width="2"/>
+<circle cx="31" cy="90" r="6" fill="#efa8b2" opacity=".7"/>
+<circle cx="89" cy="90" r="6" fill="#efa8b2" opacity=".7"/>
+<path d="M44 24 L60 3 L77 26 Z" fill="#e9a5c1"/>
+<circle cx="60" cy="12" r="5" fill="#ffe59b"/>
+</svg>
+
 </div>
-<div class="cake">🎂</div>
+
+<!-- TORTA -->
+<svg class="cake" viewBox="0 0 120 100">
+<path d="M12 43 Q60 26 108 43 L101 82 Q60 95 19 82 Z" fill="#f6b6c4" stroke="#df91a5" stroke-width="2"/>
+<path d="M12 43 Q60 59 108 43 L108 53 Q60 69 12 53 Z" fill="#fff0e6"/>
+<path d="M20 63 Q60 77 100 63" fill="none" stroke="#fff5e9" stroke-width="6"/>
+<path d="M38 40 V17 M60 40 V12 M82 40 V17" stroke="#9e7da7" stroke-width="4" stroke-linecap="round"/>
+<path d="M34 16 Q38 3 42 16 Q38 24 34 16 M56 11 Q60 -1 64 11 Q60 20 56 11 M78 16 Q82 3 86 16 Q82 24 78 16" fill="#ffd46c"/>
+<circle cx="34" cy="43" r="3" fill="#e78b9e"/>
+<circle cx="60" cy="48" r="3" fill="#e78b9e"/>
+<circle cx="85" cy="43" r="3" fill="#e78b9e"/>
+</svg>
+
 <div class="confetti">✦ ✧ ✦ ♡ ✧ ✦</div>
-<div style="font-size:14px;color:#b77a84">Tre amici, una torta e tantissimi auguri!</div>
+<small>Tre amici, una torta e tantissimi auguri!</small>
 </div>
 
+<!-- BUSTA CLICCABILE -->
 <button class="envelope" id="envelope" aria-label="Apri la busta">
-<span class="env-back"></span>
-<span class="env-pocket"></span>
-<span class="env-flap"></span>
-<span class="seal">💛</span>
+<div class="back"></div>
+<div class="pocket"></div>
+<div class="sprinkles">
+<span>♡</span><span>✦</span><span>✧</span><span>♡</span>
+</div>
+<div class="flap"></div>
+<div class="seal">💗</div>
 </button>
-</section>
+</div>
 
-<button class="action" id="openCard" disabled>Apri il biglietto ✨</button>
+<button class="action" id="openCard" disabled>
+Apri il biglietto ✨
+</button>
 
+<!-- INTERNO -->
 <section class="inside" id="inside">
-<div class="garland">🎀 ✦ 🎉 ✦ 🎀</div>
-<p class="message">Buon Compleanno<br>Miri!</p>
-<p class="from">dalle tue <strong>forever besties</strong> ✨</p>
+<div class="book">
+<div class="page">
+<div style="font-size:25px">🎀 ✦ 🎉</div>
+<h2>Buon Compleanno Miri!</h2>
+<p>Dalle tue<br><strong>forever besties</strong> ✨</p>
+<div style="font-size:35px">💗 🎁 💗</div>
+</div>
 
-<div class="surprise">
-<p class="soon">hope to see you soon...</p>
-<div class="trainline">
+<div class="page page-right">
+<div style="font-size:25px">♡ ✧ ♡</div>
+<p class="soon">hope to<br>see you soon...</p>
+<div class="train-track">
 <div class="train">🚂 💗 🚃 💜 🚃 💛</div>
 </div>
 <div class="chick">🐥</div>
-<p style="color:#ba8790">Ti aspettiamo! ♡</p>
 </div>
-<p class="footer">Con tanto affetto, le tue besties 💕</p>
+</div>
+
+<p class="footer">Con tanto amore per te, Miri! ✨</p>
 </section>
-</main>
 
 <script>
 const scene=document.getElementById('scene');
@@ -131,20 +245,22 @@ const openCard=document.getElementById('openCard');
 const inside=document.getElementById('inside');
 const hint=document.getElementById('hint');
 
-envelope.addEventListener('click',()=>{
-if(scene.classList.contains('opened'))return;
-scene.classList.add('opened');
-hint.textContent='La sorpresa sta uscendo... 💗';
-openCard.disabled=false;
+envelope.addEventListener('click',function(){
+ if(scene.classList.contains('opened'))return;
+ scene.classList.add('opened');
+ hint.textContent='Il tuo biglietto sta uscendo! 💗';
+ openCard.disabled=false;
 });
 
-openCard.addEventListener('click',()=>{
-inside.classList.add('show');
-openCard.textContent='Il tuo biglietto è aperto 💖';
-openCard.disabled=true;
-hint.textContent='Tanti auguri, Miri! 🎂';
-inside.scrollIntoView({behavior:'smooth',block:'center'});
+openCard.addEventListener('click',function(){
+ if(openCard.disabled)return;
+ inside.classList.add('show');
+ openCard.disabled=true;
+ openCard.textContent='Biglietto aperto! 💖';
+ hint.textContent='Tanti auguri, Miri! 🎂';
+ inside.scrollIntoView({behavior:'smooth',block:'center'});
 });
 </script>
+
 </body>
 </html>
